@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Harman ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    .screen {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s;
+    }
+
+    #intro {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    }
+
+    #main {
+        display: none;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    }
+
+    h1 {
+        font-size: 42px;
+        margin: 10px;
+        text-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+    }
+
+    p {
+        font-size: 20px;
+        max-width: 600px;
+    }
+
+    img {
+        width: 220px;
+        border-radius: 20px;
+        margin: 20px 0;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    button {
+        font-size: 20px;
+        padding: 14px 28px;
+        margin: 15px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #startBtn {
+        background: white;
+        color: #ff4d6d;
+        font-weight: bold;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        box-shadow: 0 0 20px rgba(255,0,100,0.6);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #555;
+        color: white;
+        position: absolute;
+    }
+
+    #popup {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        animation: fadeIn 1s;
+    }
+
+    #popupContent {
+        background: white;
+        color: #ff4d6d;
+        padding: 40px;
+        border-radius: 20px;
+        font-size: 30px;
+        box-shadow: 0px 0px 40px pink;
+        animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.5); }
+        to { transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: fall linear infinite;
+        font-size: 24px;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(-10vh); }
+        to { transform: translateY(110vh); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Audio file for Shubh song -->
+<audio id="music" src="Shubh-song.mp3" loop></audio>
+
+<div id="intro" class="screen">
+    <h1>Hi Harman 💖</h1>
+    <p>I made something special for you...</p>
+    <button id="startBtn">Open Surprise</button>
+</div>
+
+<div id="main" class="screen">
+    <h1>Will you be my Valentine?</h1>
+    <img src="https://i.imgur.com/OYVpe2W.png" alt="Cute Teddy">
+    <div>
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No ☺️ </button>
+    </div>
+</div>
+
+<div id="popup">
+    <div id="popupContent">
+        I am very lucky to have you in my life ❤️💕<br>
+        Happy Valentine Day!<br>
+        — With love, Nav ❤️
+        
+    </div>
+</div>
+
+<script>
+const intro = document.getElementById('intro');
+const main = document.getElementById('main');
+const startBtn = document.getElementById('startBtn');
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const popup = document.getElementById('popup');
+const music = document.getElementById('music');
+
+// Start screen transition
+startBtn.onclick = () => {
+    intro.style.display = 'none';
+    main.style.display = 'flex';
+};
+
+// No button dodges mouse
+noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+// Create hearts animation
+function createHearts() {
+    for (let i = 0; i < 40; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(heart);
+    }
+}
+
+// Yes button triggers popup, hearts, and song
+yesBtn.onclick = () => {
+    popup.style.display = 'flex';
+    createHearts();
+    music.play().catch(err => {
+        console.log("Error playing music:", err);
+    });
+};
+</script>
+
+</body>
+</html>
+
